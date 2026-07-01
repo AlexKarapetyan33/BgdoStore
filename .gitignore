@@ -1,0 +1,48 @@
+# Логи и отчеты об ошибках
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Данные рантайма (PID файлы)
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Директории покрытия тестов (например, Jest, Istanbul)
+coverage
+*.lcov
+.nyc_output
+
+# Кэш сборщиков и линтеров
+.eslintcache
+.parcel-cache
+.cache
+.vite
+.nuxt
+.next
+.turbo
+
+# Главная директория зависимостей (Никогда не пушите её)
+node_modules/
+jspm_packages/
+web_modules/
+
+# Вывод команды 'npm pack'
+*.tgz
+
+# Файлы окружения, содержащие секреты и API-ключи
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Специфичные файлы операционных систем (опционально)
+.DS_Store
+Thumbs.db

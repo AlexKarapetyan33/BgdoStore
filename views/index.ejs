@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+   <header class="header">
+    <h3><%= text%></h3>
+    <nav class="nav">
+    <a href="/" style="text-decoration: none; color: black; font-weight: bold;">
+       Բոլոր ապրանքները
+    </a>
+
+    <% categorys.forEach(category => { %>
+        <a href="/categorys/<%= category.slug %>" class="navBarElements">
+            <%= category.title %> 
+        </a>
+    <% }) %>
+</nav>
+   </header>
+   <main>
+    <h1>
+    <% if (typeof currentcategory !== 'undefined' && currentcategory) { %>
+        <%= currentcategory.title %> 
+    <% } else { %>
+        <h3 class="hh">Բարի Գալուստ Bgdo Store</h3>
+    <% } %>
+</h1>
+
+<form action="/" method="GET" style="margin: 20px 0; display: flex; gap: 10px;">
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="Որոնում..." 
+        style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; flex-grow: 1;"
+    >
+    <button type="submit" class="search">
+        Փնտրել
+    </button>
+</form>
+
+
+<div class="products-grid">
+    <% products.forEach(product => { %>
+        <a href="/products/<%= product.id%>">
+            <div class="product-card">
+            <h3><%= product.title %></h3>
+            <img class="productImage" alt="your inet is bad" src=<%= product.image %>>
+        </div>
+        </a>
+    <% }) %>
+</div>
+   </main>
+</body>
+</html>
